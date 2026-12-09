@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="1118" viewBox="0 0 472 1118" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">FlashProve-DCU and Scratchy — two proof workflows</title>
+<desc id="diagram-desc">FlashProve-DCU sends a token and proof from the DCU prover to the CPU verifier, which also receives the original prompt and public material. Scratchy renders a typed proof graph for a multimodal model, then checks the generated script against the formal goal in EasyCrypt.</desc>
+<defs>
+<style>
+.ui{font-family:Inter,Arial,"DejaVu Sans",sans-serif}
+.mono{font-family:"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace}
+.math{font-family:"DejaVu Sans","Segoe UI Symbol",sans-serif}
+.particles{display:none}
+@media (prefers-reduced-motion:no-preference){.particles{display:inline}}
+</style>
+<linearGradient id="d-bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0c2121"/><stop offset="1" stop-color="#192f2a"/></linearGradient>
+<pattern id="d-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" fill="#3d6657" stroke="none" stroke-width="1"/></pattern>
+<marker id="d-arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="8" markerHeight="8"><path d="M1.5 1.1L6.5 4l-5 2.9" fill="none" stroke="#77b19c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
+<linearGradient id="s-bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#211b34"/><stop offset="1" stop-color="#31253a"/></linearGradient>
+<pattern id="s-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" fill="#645075" stroke="none" stroke-width="1"/></pattern>
+<marker id="s-arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="8" markerHeight="8"><path d="M1.5 1.1L6.5 4l-5 2.9" fill="none" stroke="#ae90c8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
+</defs>
+<g id="d-lane" transform="translate(0 0)">
+<rect x="1.5" y="1.5" width="469" height="547" rx="17" fill="url(#d-bg)" stroke="#3d6657" stroke-width="1.4"/>
+<rect x="12" y="73" width="448" height="385" rx="6" fill="url(#d-grid)" stroke="none" stroke-width="1"/>
+<path d="M22 67H450" fill="none" stroke="#3d6657" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="25" y="41" class="mono" text-anchor="start" font-size="17" font-weight="700" fill="#a1f5c8">01</text>
+<path d="M56 22v24" fill="none" stroke="#3d6657" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="69" y="43" class="ui" text-anchor="start" font-size="26" font-weight="700" fill="#e7f6eb">FlashProve-DCU</text>
+<text x="447" y="41" class="mono" text-anchor="end" font-size="12" font-weight="600" fill="#b7d1c1">INFERENCE</text>
+<path d="M92 152V169" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-wbus" />
+<path d="M378 152V169" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-xbus" />
+<path d="M92 169H143Q151 169 158 176L187 204" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-weights-prover" marker-end="url(#d-arrow)"/>
+<path d="M378 169H328Q320 169 313 176L284 204" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-prompt-prover" marker-end="url(#d-arrow)"/>
+<path d="M92 169H77Q68 169 68 178V207" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-weights-public" marker-end="url(#d-arrow)"/>
+<path d="M39 240H33Q24 240 24 249V410Q24 420 34 420H163" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-public-verifier" marker-end="url(#d-arrow)"/>
+<path d="M378 169H410Q419 169 419 178V410Q419 420 409 420H309" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-prompt-verifier" marker-end="url(#d-arrow)"/>
+<path d="M236 259V287" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-prover-ticket" marker-end="url(#d-arrow)"/>
+<path d="M236 345V395" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-ticket-verifier" marker-end="url(#d-arrow)"/>
+<path d="M236 445V454Q236 458 230 458H153Q145 458 145 465V486" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-yes" marker-end="url(#d-arrow)"/>
+<path d="M236 458H319Q327 458 327 465V486" fill="none" stroke="#77b19c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="d-no" marker-end="url(#d-arrow)"/>
+<circle cx="92" cy="169" r="3.1" fill="#a1f5c8" stroke="none" stroke-width="1"/>
+<circle cx="378" cy="169" r="3.1" fill="#a1f5c8" stroke="none" stroke-width="1"/>
+<rect x="59" y="90" width="54" height="36" rx="6" fill="#193831" stroke="#77b19c" stroke-width="1.4"/>
+<rect x="62" y="86.5" width="54" height="36" rx="6" fill="#193831" stroke="#77b19c" stroke-width="1.4"/>
+<rect x="65" y="83" width="54" height="36" rx="6" fill="#193831" stroke="#77b19c" stroke-width="1.4"/>
+<text x="92" y="109" class="math" text-anchor="middle" font-size="23" font-weight="650" fill="#e7f6eb">W</text>
+<text x="92" y="144" class="ui" text-anchor="middle" font-size="15" font-weight="500" fill="#b7d1c1">weights</text>
+<path d="M347 95h-4v21h4m60-21h4v21h-4" fill="none" stroke="#77b19c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="350" y="93" width="17" height="23" rx="3" fill="#193831" stroke="#77b19c" stroke-width="1.25"/>
+<rect x="369" y="93" width="17" height="23" rx="3" fill="#193831" stroke="#77b19c" stroke-width="1.25"/>
+<rect x="388" y="93" width="17" height="23" rx="3" fill="#193831" stroke="#77b19c" stroke-width="1.25"/>
+<text x="377" y="110" class="math" text-anchor="middle" font-size="17" font-weight="700" fill="#e7f6eb">x</text>
+<text x="378" y="144" class="ui" text-anchor="middle" font-size="15" font-weight="500" fill="#b7d1c1">prompt</text>
+<path d="M68.0 208.0 L95.7 224.0 L95.7 256.0 L68.0 272.0 L40.3 256.0 L40.3 224.0Z" fill="#193831" stroke="#efc299" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M68.0 214.0 L90.5 227.0 L90.5 253.0 L68.0 266.0 L45.5 253.0 L45.5 227.0Z" fill="none" stroke="#3d6657" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="68" y="246" class="mono" text-anchor="middle" font-size="16" font-weight="650" fill="#efc299">c,v</text>
+<text x="68" y="290" class="ui" text-anchor="middle" font-size="14" font-weight="500" fill="#b7d1c1">public data</text>
+<path d="M174 218l62-31 62 31v15l-62 32-62-32Z" fill="#1d4436" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M174 218l62 31 62-31-62-31Z" fill="#559777" stroke="#a1f5c8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M188 218l48-24 48 24-48 24Z" fill="#1e4738" stroke="#c3f0c4" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M236 249v15" fill="none" stroke="#77b19c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180 234.0v4l-4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M292 234.0v4l4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M187 237.6v4l-4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M285 237.6v4l4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M194 241.2v4l-4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M278 241.2v4l4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M201 244.7v4l-4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M271 244.7v4l4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M208 248.3v4l-4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M264 248.3v4l4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M215 251.9v4l-4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M257 251.9v4l4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M222 255.5v4l-4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M250 255.5v4l4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M229 259.1v4l-4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M243 259.1v4l4 2" fill="none" stroke="#77b19c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="236" y="225" class="mono" text-anchor="middle" font-size="22" font-weight="700" fill="#e7ffda">DCU</text>
+<text x="265" y="277" class="ui" text-anchor="start" font-size="14" font-weight="500" fill="#b7d1c1">prover</text>
+<path d="M168 289h136q7 0 7 7v12a8 8 0 0 0 0 16v12q0 7-7 7H168q-7 0-7-7v-12a8 8 0 0 0 0-16v-12q0-7 7-7Z" fill="#193831" stroke="#a1f5c8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M236 292v48" fill="none" stroke="#77b19c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="198" y="314" class="math" text-anchor="middle" font-size="24" font-weight="650" fill="#e7f6eb">y</text>
+<text x="273" y="314" class="math" text-anchor="middle" font-size="24" font-weight="650" fill="#a1f5c8">π</text>
+<text x="198" y="333" class="ui" text-anchor="middle" font-size="13" font-weight="500" fill="#b7d1c1">token</text>
+<text x="273" y="333" class="ui" text-anchor="middle" font-size="13" font-weight="500" fill="#b7d1c1">proof</text>
+<path d="M188 395v6m0 38v6" fill="none" stroke="#77b19c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M205 395v6m0 38v6" fill="none" stroke="#77b19c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M222 395v6m0 38v6" fill="none" stroke="#77b19c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M239 395v6m0 38v6" fill="none" stroke="#77b19c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M256 395v6m0 38v6" fill="none" stroke="#77b19c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M273 395v6m0 38v6" fill="none" stroke="#77b19c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M290 395v6m0 38v6" fill="none" stroke="#77b19c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="166" y="400" width="140" height="41" rx="8" fill="#183a30" stroke="#a1f5c8" stroke-width="1.6"/>
+<rect x="173" y="406" width="126" height="29" rx="4" fill="#0f2c24" stroke="#3d6657" stroke-width="1"/>
+<text x="236" y="426" class="mono" text-anchor="middle" font-size="16" font-weight="650" fill="#e7f6eb">CPU verifier</text>
+<circle cx="236" cy="458" r="2.8" fill="#a1f5c8" stroke="none" stroke-width="1"/>
+<rect x="86.0" y="488" width="118" height="34" rx="17" fill="#193831" stroke="#3d6657" stroke-width="1.3"/>
+<path d="M107 505l4 4 8-10" fill="none" stroke="#abebc8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="153" y="511" class="mono" text-anchor="middle" font-size="18" font-weight="650" fill="#abebc8">787</text>
+<rect x="268.0" y="488" width="118" height="34" rx="17" fill="#193831" stroke="#3d6657" stroke-width="1.3"/>
+<path d="M290 501l9 9m0-9-9 9" fill="none" stroke="#fac1ae" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="335" y="511" class="mono" text-anchor="middle" font-size="18" font-weight="650" fill="#fac1ae">788</text>
+<text x="236" y="539" class="mono" text-anchor="middle" font-size="12" font-weight="500" fill="#b7d1c1">fixed proof · sample token IDs</text>
+<g class="particles">
+<g opacity="0" id="d-packet-weights-prover">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.048;0.062;0.224;0.238;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.048;0.238;1" keyPoints="0;0;1;1" path="M92 169H143Q151 169 158 176L187 204"/>
+<circle r="6.5" fill="#a1f5c8" opacity=".20"/><rect x="-3.1" y="-3.1" width="6.2" height="6.2" rx="1" fill="#a1f5c8" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="d-packet-prompt-prover">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.082;0.096;0.251;0.265;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.082;0.265;1" keyPoints="0;0;1;1" path="M378 169H328Q320 169 313 176L284 204"/>
+<circle r="6.5" fill="#a1f5c8" opacity=".20"/><circle cx="0" cy="0" r="3.15" fill="#a1f5c8" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="d-packet-weights-public">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.044;0.058;0.225;0.239;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.044;0.239;1" keyPoints="0;0;1;1" path="M92 169H77Q68 169 68 178V207"/>
+<circle r="6.5" fill="#a1f5c8" opacity=".20"/><rect x="-3.1" y="-3.1" width="6.2" height="6.2" rx="1" fill="#a1f5c8" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="d-packet-public-verifier">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.395;0.409;0.802;0.816;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.395;0.816;1" keyPoints="0;0;1;1" path="M39 240H33Q24 240 24 249V410Q24 420 34 420H163"/>
+<circle r="6.5" fill="#efc299" opacity=".20"/><rect x="-3.1" y="-3.1" width="6.2" height="6.2" rx="1" fill="#efc299" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="d-packet-prompt-verifier">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.34;0.354;0.771;0.785;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.34;0.785;1" keyPoints="0;0;1;1" path="M378 169H410Q419 169 419 178V410Q419 420 409 420H309"/>
+<circle r="6.5" fill="#a1f5c8" opacity=".20"/><circle cx="0" cy="0" r="3.15" fill="#a1f5c8" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="d-packet-prover-ticket">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.311;0.325;0.465;0.479;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.311;0.479;1" keyPoints="0;0;1;1" path="M236 259V287"/>
+<circle r="6.5" fill="#a1f5c8" opacity=".20"/><path d="M0 -4.3L4.3 0 0 4.3 -4.3 0Z" fill="#a1f5c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0" id="d-packet-ticket-verifier">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.519;0.533;0.788;0.802;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.519;0.802;1" keyPoints="0;0;1;1" path="M236 345V395"/>
+<circle r="6.5" fill="#a1f5c8" opacity=".20"/><path d="M0 -4.3L4.3 0 0 4.3 -4.3 0Z" fill="#a1f5c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0" id="d-highlight-die"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.19;0.230;0.350;0.39;1" values="0;0;.82;.82;0;0"/><path d="M174 218l62-31 62 31-62 31Z" fill="none" stroke="#a1f5c8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g opacity="0" id="d-highlight-ticket"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.43;0.470;0.550;0.59;1" values="0;0;.82;.82;0;0"/><path d="M168 289h136q7 0 7 7v12a8 8 0 0 0 0 16v12q0 7-7 7H168q-7 0-7-7v-12a8 8 0 0 0 0-16v-12q0-7 7-7Z" fill="none" stroke="#a1f5c8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g opacity="0" id="d-highlight-cpu"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.75;0.790;0.890;0.93;1" values="0;0;.82;.82;0;0"/><rect x="166" y="400" width="140" height="41" rx="8" fill="none" stroke="#a1f5c8" stroke-width="2.7"/></g>
+<g opacity="0" id="d-packet-check">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.846;0.860;0.926;0.94;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.846;0.94;1" keyPoints="0;0;1;1" path="M236 445V454Q236 458 230 458H153Q145 458 145 465V486"/>
+<circle r="6.5" fill="#abebc8" opacity=".20"/><circle cx="0" cy="0" r="3.15" fill="#abebc8" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="d-packet-cross">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.882;0.896;0.965;0.979;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.882;0.979;1" keyPoints="0;0;1;1" path="M236 445V454Q236 458 242 458H319Q327 458 327 465V486"/>
+<circle r="6.5" fill="#fac1ae" opacity=".20"/><circle cx="0" cy="0" r="3.15" fill="#fac1ae" stroke="none" stroke-width="1"/>
+</g>
+</g>
+</g>
+<g id="s-lane" transform="translate(0 568)">
+<rect x="1.5" y="1.5" width="469" height="547" rx="17" fill="url(#s-bg)" stroke="#645075" stroke-width="1.4"/>
+<rect x="12" y="73" width="448" height="385" rx="6" fill="url(#s-grid)" stroke="none" stroke-width="1"/>
+<path d="M22 67H450" fill="none" stroke="#645075" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="25" y="41" class="mono" text-anchor="start" font-size="17" font-weight="700" fill="#dfbeff">02</text>
+<path d="M56 22v24" fill="none" stroke="#645075" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="69" y="43" class="ui" text-anchor="start" font-size="26" font-weight="700" fill="#f5edf9">Scratchy</text>
+<text x="447" y="41" class="mono" text-anchor="end" font-size="12" font-weight="600" fill="#d3c2de">EASYCRYPT</text>
+<path d="M92 152V169" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-goalbus" />
+<path d="M92 169h45q8 0 15 7l25 26" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-goal-graph" marker-end="url(#s-arrow)"/>
+<path d="M377 152v9q0 8-8 8h-36q-9 0-16 7l-25 27" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-games-graph" marker-end="url(#s-arrow)"/>
+<path d="M92 169H35q-10 0-10 10v230q0 11 11 11h126" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-goal-checker" marker-end="url(#s-arrow)"/>
+<path d="M236 264v7q0 8-8 8h-76q-9 0-9 10v6" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-graph-scratchpad" marker-end="url(#s-arrow)"/>
+<path d="M190 322h87" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-scratchpad-model" marker-end="url(#s-arrow)"/>
+<path d="M345 322h45q10 0 10 10v14" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-model-script" marker-end="url(#s-arrow)"/>
+<path d="M400 384v25q0 11-10 11h-80" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-script-checker" marker-end="url(#s-arrow)"/>
+<path d="M198 210l24-15" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-edge8" marker-end="url(#s-arrow)"/>
+<path d="M274 210l-24-15" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-edge9" marker-end="url(#s-arrow)"/>
+<path d="M199 225l23 16" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-edge10" marker-end="url(#s-arrow)"/>
+<path d="M273 225l-23 16" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-edge11" marker-end="url(#s-arrow)"/>
+<path d="M236 206v27" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-edge12" marker-end="url(#s-arrow)"/>
+<path d="M236 445V454Q236 458 230 458H153Q145 458 145 465V486" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-yes" marker-end="url(#s-arrow)"/>
+<path d="M236 458H319Q327 458 327 465V486" fill="none" stroke="#ae90c8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" id="s-no" marker-end="url(#s-arrow)"/>
+<circle cx="92" cy="169" r="3.1" fill="#dfbeff" stroke="none" stroke-width="1"/>
+<path d="M49 87h-6v32h6m86-32h6v32h-6" fill="none" stroke="#ae90c8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="92" y="112" class="math" text-anchor="middle" font-size="25" font-weight="650" fill="#f5edf9">Γ ⊢ φ</text>
+<text x="92" y="144" class="ui" text-anchor="middle" font-size="15" font-weight="500" fill="#d3c2de">context + goal</text>
+<path d="M350 104h53" fill="none" stroke="#ae90c8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="m377 99 5 5-5 5-5-5Z" fill="#352842" stroke="#f2c0be" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="347" cy="104" r="17" fill="#352842" stroke="#ae90c8" stroke-width="1.4"/>
+<text x="347" y="109.5" class="math" text-anchor="middle" font-size="16" font-weight="650" fill="#f5edf9">G₀</text>
+<circle cx="407" cy="104" r="17" fill="#352842" stroke="#ae90c8" stroke-width="1.4"/>
+<text x="407" y="109.5" class="math" text-anchor="middle" font-size="16" font-weight="650" fill="#f5edf9">G₁</text>
+<text x="377" y="144" class="ui" text-anchor="middle" font-size="15" font-weight="500" fill="#d3c2de">security games</text>
+<circle cx="183" cy="217" r="17" fill="#352842" stroke="#dfbeff" stroke-width="1.55"/>
+<text x="183" y="222.5" class="math" text-anchor="middle" font-size="16" font-weight="650" fill="#f5edf9">G₀</text>
+<circle cx="289" cy="217" r="17" fill="#352842" stroke="#dfbeff" stroke-width="1.55"/>
+<text x="289" y="222.5" class="math" text-anchor="middle" font-size="16" font-weight="650" fill="#f5edf9">G₁</text>
+<path d="M236 171l19 18-19 18-19-18Z" fill="#352842" stroke="#f2c0be" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="236" y="194" class="mono" text-anchor="middle" font-size="15" font-weight="650" fill="#f2c0be">I</text>
+<rect x="222" y="234" width="28" height="28" rx="5" fill="#4e3b5c" stroke="#dfbeff" stroke-width="1.5"/>
+<text x="236" y="253" class="math" text-anchor="middle" font-size="18" font-weight="650" fill="#f5edf9">φ</text>
+<text x="333" y="239" class="ui" text-anchor="start" font-size="14" font-weight="500" fill="#d3c2de">typed graph</text>
+<rect x="107" y="302" width="80" height="47" rx="4" fill="#443450" stroke="#ae90c8" stroke-width="1.2"/>
+<path d="M103 297h69l10 10v37h-79Z" fill="#e9dcf0" stroke="#ebd6fa" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M172 297v10h10" fill="none" stroke="#9e87b1" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M113 325l13-14 15 8 16-7" fill="none" stroke="#735281" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M113 333h25m5 0h12" fill="none" stroke="#9e87ab" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="113" cy="325" r="2.8" fill="#604374" stroke="none" stroke-width="1"/>
+<circle cx="126" cy="311" r="2.8" fill="#604374" stroke="none" stroke-width="1"/>
+<circle cx="141" cy="319" r="2.8" fill="#604374" stroke="none" stroke-width="1"/>
+<circle cx="157" cy="312" r="2.8" fill="#604374" stroke="none" stroke-width="1"/>
+<text x="144" y="368" class="ui" text-anchor="middle" font-size="15" font-weight="500" fill="#d3c2de">visual state</text>
+<path d="M278 308l14-13h40l13 13v28l-13 12h-40l-14-12Z" fill="#352842" stroke="#dfbeff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M288 315L311 309" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M288 315L311 322" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M288 315L311 335" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M288 330L311 309" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M288 330L311 322" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M288 330L311 335" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M311 309L335 315" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M311 309L335 330" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M311 322L335 315" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M311 322L335 330" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M311 335L335 315" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M311 335L335 330" fill="none" stroke="#ae90c8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="288" cy="315" r="2.6" fill="#dfbeff" stroke="none" stroke-width="1"/>
+<circle cx="288" cy="330" r="2.6" fill="#dfbeff" stroke="none" stroke-width="1"/>
+<circle cx="311" cy="309" r="2.6" fill="#dfbeff" stroke="none" stroke-width="1"/>
+<circle cx="311" cy="322" r="2.6" fill="#dfbeff" stroke="none" stroke-width="1"/>
+<circle cx="311" cy="335" r="2.6" fill="#dfbeff" stroke="none" stroke-width="1"/>
+<circle cx="335" cy="315" r="2.6" fill="#dfbeff" stroke="none" stroke-width="1"/>
+<circle cx="335" cy="330" r="2.6" fill="#dfbeff" stroke="none" stroke-width="1"/>
+<text x="311" y="368" class="ui" text-anchor="middle" font-size="15" font-weight="500" fill="#d3c2de">multimodal model</text>
+<path d="M386 347h20l9 9v26h-29Z" fill="#352842" stroke="#f2c0be" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M406 348v9h8" fill="none" stroke="#f2c0be" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M392 363l-3 3 3 3m12-6 3 3-3 3m-5-9-3 12" fill="none" stroke="#f5edf9" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+<text x="417" y="395" class="ui" text-anchor="middle" font-size="13" font-weight="500" fill="#d3c2de">script</text>
+<rect x="165" y="400" width="142" height="41" rx="8" fill="#352842" stroke="#dfbeff" stroke-width="1.6"/>
+<path d="M181 414l6 6-6 6m11 0h7" fill="none" stroke="#ae90c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="251" y="426" class="mono" text-anchor="middle" font-size="17" font-weight="650" fill="#f5edf9">EasyCrypt</text>
+<circle cx="236" cy="458" r="2.8" fill="#dfbeff" stroke="none" stroke-width="1"/>
+<rect x="75.0" y="488" width="140" height="34" rx="17" fill="#352842" stroke="#645075" stroke-width="1.3"/>
+<path d="M94 505l4 4 8-10" fill="none" stroke="#abebc8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="153" y="511" class="mono" text-anchor="middle" font-size="18" font-weight="650" fill="#abebc8">valid</text>
+<rect x="257.0" y="488" width="140" height="34" rx="17" fill="#352842" stroke="#645075" stroke-width="1.3"/>
+<path d="M277 501l9 9m0-9-9 9" fill="none" stroke="#fac1ae" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="335" y="511" class="mono" text-anchor="middle" font-size="18" font-weight="650" fill="#fac1ae">invalid</text>
+<text x="236" y="539" class="mono" text-anchor="middle" font-size="12" font-weight="500" fill="#d3c2de">proof-checking verdicts</text>
+<g class="particles">
+<g opacity="0" id="s-packet-goal-graph">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.055;0.069;0.222;0.236;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.055;0.236;1" keyPoints="0;0;1;1" path="M92 169h45q8 0 15 7l25 26"/>
+<circle r="6.5" fill="#dfbeff" opacity=".20"/><rect x="-3.1" y="-3.1" width="6.2" height="6.2" rx="1" fill="#dfbeff" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="s-packet-games-graph">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.081;0.095;0.238;0.252;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.081;0.252;1" keyPoints="0;0;1;1" path="M377 152v9q0 8-8 8h-36q-9 0-16 7l-25 27"/>
+<circle r="6.5" fill="#dfbeff" opacity=".20"/><circle cx="0" cy="0" r="3.15" fill="#dfbeff" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="s-packet-goal-checker">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.323;0.337;0.784;0.798;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.323;0.798;1" keyPoints="0;0;1;1" path="M92 169H35q-10 0-10 10v230q0 11 11 11h126"/>
+<circle r="6.5" fill="#f2c0be" opacity=".20"/><rect x="-3.1" y="-3.1" width="6.2" height="6.2" rx="1" fill="#f2c0be" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="s-packet-graph-scratchpad">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.31;0.324;0.419;0.433;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.31;0.433;1" keyPoints="0;0;1;1" path="M236 264v7q0 8-8 8h-76q-9 0-9 10v6"/>
+<circle r="6.5" fill="#dfbeff" opacity=".20"/><path d="M0 -4.3L4.3 0 0 4.3 -4.3 0Z" fill="#dfbeff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0" id="s-packet-scratchpad-model">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.455;0.469;0.568;0.582;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.455;0.582;1" keyPoints="0;0;1;1" path="M190 322h87"/>
+<circle r="6.5" fill="#dfbeff" opacity=".20"/><path d="M0 -4.3L4.3 0 0 4.3 -4.3 0Z" fill="#dfbeff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0" id="s-packet-model-script">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.589;0.603;0.681;0.695;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.589;0.695;1" keyPoints="0;0;1;1" path="M345 322h45q10 0 10 10v14"/>
+<circle r="6.5" fill="#f2c0be" opacity=".20"/><path d="M0 -4.3L4.3 0 0 4.3 -4.3 0Z" fill="#f2c0be" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0" id="s-packet-script-checker">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.702;0.716;0.810;0.824;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.702;0.824;1" keyPoints="0;0;1;1" path="M400 384v25q0 11-10 11h-80"/>
+<circle r="6.5" fill="#f2c0be" opacity=".20"/><path d="M0 -4.3L4.3 0 0 4.3 -4.3 0Z" fill="#f2c0be" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g opacity="0" id="s-packet-graph-edge">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.237;0.251;0.296;0.31;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.237;0.31;1" keyPoints="0;0;1;1" path="M198 225l23 16"/>
+<circle r="6.5" fill="#dfbeff" opacity=".20"/><circle cx="0" cy="0" r="3.15" fill="#dfbeff" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="s-packet-graph-edge2">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.211;0.225;0.281;0.295;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.211;0.295;1" keyPoints="0;0;1;1" path="M274 210l-24-15"/>
+<circle r="6.5" fill="#dfbeff" opacity=".20"/><circle cx="0" cy="0" r="3.15" fill="#dfbeff" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="s-highlight-games"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.17;0.210;0.310;0.35;1" values="0;0;.82;.82;0;0"/><circle cx="183" cy="217" r="20" fill="none" stroke="#dfbeff" stroke-width="1.9"/><circle cx="289" cy="217" r="20" fill="none" stroke="#dfbeff" stroke-width="1.9"/></g>
+<g opacity="0" id="s-highlight-scratchpad"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.39;0.430;0.510;0.55;1" values="0;0;.82;.82;0;0"/><path d="M103 297h69l10 10v37h-79Z" fill="none" stroke="#dfbeff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g opacity="0" id="s-highlight-model"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.53;0.570;0.640;0.68;1" values="0;0;.82;.82;0;0"/><path d="M278 308l14-13h40l13 13v28l-13 12h-40l-14-12Z" fill="none" stroke="#dfbeff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g opacity="0" id="s-highlight-checker"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.75;0.790;0.890;0.93;1" values="0;0;.82;.82;0;0"/><rect x="165" y="400" width="142" height="41" rx="8" fill="none" stroke="#dfbeff" stroke-width="2.7"/></g>
+<g opacity="0" id="s-packet-check">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.846;0.860;0.926;0.94;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.846;0.94;1" keyPoints="0;0;1;1" path="M236 445V454Q236 458 230 458H153Q145 458 145 465V486"/>
+<circle r="6.5" fill="#abebc8" opacity=".20"/><circle cx="0" cy="0" r="3.15" fill="#abebc8" stroke="none" stroke-width="1"/>
+</g>
+<g opacity="0" id="s-packet-cross">
+<animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.882;0.896;0.965;0.979;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.882;0.979;1" keyPoints="0;0;1;1" path="M236 445V454Q236 458 242 458H319Q327 458 327 465V486"/>
+<circle r="6.5" fill="#fac1ae" opacity=".20"/><circle cx="0" cy="0" r="3.15" fill="#fac1ae" stroke="none" stroke-width="1"/>
+</g>
+</g>
+</g>
+</svg>
