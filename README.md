@@ -9,6 +9,10 @@
   </a>
 </p>
 
+<div align="center">
+  <img src="img/img-1.jpg" width="845" style="background-color: pink; padding: 3px; border-radius: 10px;">
+</div>
+
 ## 🌠 关于我 · About me
 
 ⚙️ **研究方向 · Research**  
