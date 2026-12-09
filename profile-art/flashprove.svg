@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="366" viewBox="0 0 520 366" role="img" aria-labelledby="name description">
+<title id="name">FlashProve-DCU</title><desc id="description">A DCU sends a proof to a CPU verifier. Token 787 is accepted; changing the claim to 788 is rejected.</desc>
+<defs>
+  <linearGradient id="back" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#101e1b"/><stop offset="1" stop-color="#1c3930"/></linearGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#3b6052"/></pattern>
+  <clipPath id="inside"><rect x="1" y="1" width="518" height="364" rx="19"/></clipPath>
+  <style>
+    .sans{font-family:Inter,"DejaVu Sans",Arial,sans-serif}
+    .mono{font-family:"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace}
+    .edit{opacity:0} .ray{stroke-dasharray:9 160;stroke-dashoffset:0}
+    @keyframes travel{from{stroke-dashoffset:169}to{stroke-dashoffset:0}}
+    @keyframes original{0%,46%,94%,100%{opacity:1}50%,90%{opacity:0}}
+    @keyframes change{0%,46%,94%,100%{opacity:0}50%,90%{opacity:1}}
+    @keyframes pulse{0%,27%,85%,100%{opacity:.25}48%,65%{opacity:1}}
+    @media (prefers-reduced-motion:no-preference){
+      .ray{animation:travel 3.8s linear infinite}
+      .original{animation:original 8s linear infinite} .edit{animation:change 8s linear infinite}
+      .pulse{animation:pulse 4.5s ease-in-out infinite} .later{animation-delay:.85s} .last{animation-delay:1.6s}
+    }
+  </style>
+</defs>
+<g clip-path="url(#inside)">
+<rect width="520" height="366" fill="url(#back)"/>
+<rect x="0" y="51" width="520" height="158" fill="url(#dots)" opacity=".55"/>
+<path d="M25 52H495M25 313H495" stroke="#3b6052" opacity=".85"/>
+<path d="M55 21v18" stroke="#3b6052" stroke-width="1.5"/>
+<text x="26" y="36" class="mono" font-size="18" font-weight="700" fill="#99f8cf" >01</text><text x="67" y="35" class="mono" font-size="14" font-weight="700" fill="#c2d9c9" letter-spacing="1.4">SYSTEM</text><g fill="#99f8cf"><rect x="459" y="28" width="4" height="5" rx="1" opacity="0.4"/><rect x="467" y="25" width="4" height="8" rx="1" opacity="0.55"/><rect x="475" y="20" width="4" height="13" rx="1" opacity="0.7"/><rect x="483" y="24" width="4" height="9" rx="1" opacity="0.85"/><rect x="491" y="16" width="4" height="17" rx="1" opacity="1"/></g>
+<g fill="none" stroke-linejoin="round">
+  <g stroke="#345e53" stroke-width="1.4">
+    <path d="M26 172h53l48-27m-91 48h70l52-29m-81-40h31l31 15M294 151l27 14h39l14 13h101M283 162l29 19h24l15 13h95"/>
+    <path d="M161 92l-26-13h-32M257 95l31-17h35"/>
+  </g>
+  <g stroke="#94d9b4" stroke-width="2"><path d="M22 155h54l25-14h24M296 143l25-15h30"/></g>
+  <g stroke="#ceffe4" stroke-width="4" class="ray"><path pathLength="169" d="M22 155h54l25-14h24"/><path pathLength="169" d="M296 143l25-15h30"/></g>
+  <path d="m110 139 101-50 103 50v12l-103 54-101-51z" fill="#142d26" stroke="#3d6d5e"/>
+  <path d="m110 139 101 51 103-51m-103 51v15" stroke="#82b49a"/>
+  <path d="m115 124 96-47 97 47v13l-97 50-96-49z" fill="#335649" stroke="#9dcfaf" stroke-width="1.8"/>
+  <path d="m115 124 96 50 97-50m-97 50v13" stroke="#bbf0c8" stroke-width="1.5"/>
+  <path d="m115 124 96-47 97 47-97 50z" fill="#67a586" stroke="#c7f1bc" stroke-width="1.8"/>
+  <path d="m137 124 74-36 73 36-73 38z" fill="#174338" stroke="#e1f9cb" stroke-width="1.5"/>
+  <path d="m153 123 58-27 55 27-55 29z" fill="#0e2e26" stroke="#578d71"/>
+  <path d="m166 125 10 5m62-14 9 4m-66-8 9 4m37 20 9 4" stroke="#91bda1"/>
+  <g transform="matrix(1 .45 -.9 .47 187 117)" stroke="none"><text x="0" y="7" class="mono" font-size="21" font-weight="800" fill="#e8ffe1">DCU</text></g>
+  <g stroke="#b4d4a4" stroke-width="2.4"><path d="m122.5 153.9v6l-5 2.5"/><path d="m301.5 153.9v6l5 2.5"/><path d="m132.0 158.8v6l-5 2.5"/><path d="m292.0 158.8v6l5 2.5"/><path d="m141.5 163.7v6l-5 2.5"/><path d="m282.5 163.7v6l5 2.5"/><path d="m151.0 168.6v6l-5 2.5"/><path d="m273.0 168.6v6l5 2.5"/><path d="m160.5 173.5v6l-5 2.5"/><path d="m263.5 173.5v6l5 2.5"/><path d="m170.0 178.4v6l-5 2.5"/><path d="m254.0 178.4v6l5 2.5"/><path d="m179.5 183.3v6l-5 2.5"/><path d="m244.5 183.3v6l5 2.5"/><path d="m189.0 188.2v6l-5 2.5"/><path d="m235.0 188.2v6l5 2.5"/><path d="m198.5 193.1v6l-5 2.5"/><path d="m225.5 193.1v6l5 2.5"/></g>
+  <rect x="350" y="84" width="126" height="89" rx="9" fill="#0e211c" stroke="#538573" stroke-width="1.4"/>
+  <path d="M350 111h126" stroke="#436858"/>
+</g>
+<text x="363" y="102" class="mono" font-size="11" font-weight="650" fill="#b6d3c0" letter-spacing="1.1">CPU CHECK</text><g class="original"><text x="361" y="151" class="mono" font-size="29" font-weight="700" fill="#99f8cf" >787</text><path d="M440 137l6 6 11-14" fill="none" stroke="#99f8cf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="edit"><text x="361" y="151" class="mono" font-size="29" font-weight="700" fill="#ffb78c" >788</text><path d="M441 131l13 13m0-13-13 13" fill="none" stroke="#ffb78c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="25" y="257" class="sans" font-size="47" font-weight="700" fill="#f5f4db" letter-spacing="-2">FlashProve-DCU</text><text x="27" y="291" class="sans" font-size="19" font-weight="500" fill="#f5f4db" >Can one token fool the verifier?</text><text x="27" y="342" class="sans" font-size="16" font-weight="700" fill="#99f8cf" >Explore the code</text>
+<g fill="none" stroke="#99f8cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M473 342l13-13m-10 0h10v10"/></g>
+</g>
+<rect x="1" y="1" width="518" height="364" rx="19" fill="none" stroke="#3b6052" stroke-width="2"/>
+</svg>

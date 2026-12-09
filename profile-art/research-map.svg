@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="436" viewBox="0 0 800 436" role="img" aria-labelledby="title description">
+<title id="title">A comparison of the FlashProve-DCU and Scratchy workflows</title>
+<desc id="description">A comparison of the two featured contributions. FlashProve-DCU proves an inference result for a CPU verifier. Scratchy turns proof dependencies into a visual state and generates a proof checked by EasyCrypt.</desc>
+<rect x="1" y="1" width="798" height="434" rx="19" fill="#14191f" stroke="#38414c" stroke-width="2"/>
+<g id="fork" fill="none" stroke="#9ca9b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M400 64V80M204 80H596M204 80V96M596 80V96"/></g>
+<g id="root"><rect x="204" y="16" width="392" height="48" rx="12" fill="#27313c" stroke="#596878" stroke-width="1.5"/>
+<text x="400" y="48" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="bold" fill="#fbfbfa">From inputs to verification</text></g>
+<g id="left" font-family="DejaVu Sans,Arial,sans-serif" text-anchor="middle">
+<g id="left-row-0"><rect x="32" y="96" width="344" height="52" rx="10" fill="#234338" stroke="#427566" stroke-width="1.5"/>
+<text x="204" y="130" font-size="25" font-weight="700" fill="#a7f2cb">01 · FlashProve-DCU</text></g>
+<g id="left-arrow-1" fill="none" stroke="#a7f2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M204 148V168m-4 -5 4 5 4-5"/></g>
+<g id="left-row-1"><rect x="32" y="170" width="344" height="48" rx="8" fill="#172e28" stroke="#427566" stroke-width="1.5"/>
+<text x="204" y="201" font-size="21" font-weight="400" fill="#edf8f2">Committed model + prompt</text></g>
+<g id="left-arrow-2" fill="none" stroke="#a7f2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M204 218V236m-4 -5 4 5 4-5"/></g>
+<g id="left-row-2"><rect x="32" y="238" width="344" height="48" rx="8" fill="#172e28" stroke="#427566" stroke-width="1.5"/>
+<text x="204" y="269" font-size="21" font-weight="400" fill="#edf8f2">Run inference on the DCU</text></g>
+<g id="left-arrow-3" fill="none" stroke="#a7f2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M204 286V304m-4 -5 4 5 4-5"/></g>
+<g id="left-row-3"><rect x="32" y="306" width="344" height="48" rx="8" fill="#172e28" stroke="#427566" stroke-width="1.5"/>
+<text x="204" y="337" font-size="21" font-weight="400" fill="#edf8f2">Prove the output token</text></g>
+<g id="left-arrow-4" fill="none" stroke="#a7f2cb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M204 354V372m-4 -5 4 5 4-5"/></g>
+<g id="left-row-4"><rect x="32" y="374" width="344" height="48" rx="8" fill="#172e28" stroke="#427566" stroke-width="1.5"/>
+<text x="204" y="405" font-size="21" font-weight="400" fill="#edf8f2">CPU verifies the token claim</text></g>
+</g>
+<g id="right" font-family="DejaVu Sans,Arial,sans-serif" text-anchor="middle">
+<g id="right-row-0"><rect x="424" y="96" width="344" height="52" rx="10" fill="#3c304e" stroke="#726480" stroke-width="1.5"/>
+<text x="596" y="130" font-size="25" font-weight="700" fill="#e0c6fb">02 · Scratchy</text></g>
+<g id="right-arrow-1" fill="none" stroke="#e0c6fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M596 148V168m-4 -5 4 5 4-5"/></g>
+<g id="right-row-1"><rect x="424" y="170" width="344" height="48" rx="8" fill="#2a2337" stroke="#726480" stroke-width="1.5"/>
+<text x="596" y="201" font-size="21" font-weight="400" fill="#f6eefc">Claim + formal context</text></g>
+<g id="right-arrow-2" fill="none" stroke="#e0c6fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M596 218V236m-4 -5 4 5 4-5"/></g>
+<g id="right-row-2"><rect x="424" y="238" width="344" height="48" rx="8" fill="#2a2337" stroke="#726480" stroke-width="1.5"/>
+<text x="596" y="269" font-size="21" font-weight="400" fill="#f6eefc">Render the typed proof graph</text></g>
+<g id="right-arrow-3" fill="none" stroke="#e0c6fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M596 286V304m-4 -5 4 5 4-5"/></g>
+<g id="right-row-3"><rect x="424" y="306" width="344" height="48" rx="8" fill="#2a2337" stroke="#726480" stroke-width="1.5"/>
+<text x="596" y="337" font-size="21" font-weight="400" fill="#f6eefc">Generate an EasyCrypt proof</text></g>
+<g id="right-arrow-4" fill="none" stroke="#e0c6fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M596 354V372m-4 -5 4 5 4-5"/></g>
+<g id="right-row-4"><rect x="424" y="374" width="344" height="48" rx="8" fill="#2a2337" stroke="#726480" stroke-width="1.5"/>
+<text x="596" y="405" font-size="21" font-weight="400" fill="#f6eefc">EasyCrypt checks the proof</text></g>
+</g>
+</svg>
